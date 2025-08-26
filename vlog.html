@@ -1,0 +1,887 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journey Through Barunei Pitha - One of the most Ancient Temple City of India</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: #1a1a2e;
+            overflow-x: hidden;
+            color: #f4f4f4;
+        }
+
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(26, 26, 46, 0.7), 
+                rgba(139, 69, 19, 0.6), 
+                rgba(184, 134, 11, 0.5));
+            z-index: -1;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+            color: #d4af37;
+            font-family: 'Georgia', serif;
+            letter-spacing: 2px;
+            opacity: 0;
+            animation: fadeInUp 2s ease-out 0.5s forwards;
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: #e8ddc0;
+            font-style: italic;
+            opacity: 0;
+            animation: fadeInUp 2s ease-out 1s forwards;
+        }
+
+        .start-journey {
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            background: linear-gradient(135deg, #8b4513, #d4af37);
+            border: 2px solid #d4af37;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            font-family: 'Georgia', serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0;
+            animation: fadeInUp 2s ease-out 1.5s forwards;
+        }
+
+        .start-journey:hover {
+            background: linear-gradient(135deg, #d4af37, #8b4513);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+        }
+
+        .journey-container {
+            position: relative;
+            width: 100%;
+            background: linear-gradient(to bottom, 
+                #1a1a2e 0%, 
+                #16213e 25%, 
+                #0f3460 50%, 
+                #533483 75%, 
+                #8b4513 100%);
+            min-height: 800vh;
+        }
+
+        .car {
+            position: fixed;
+            width: 120px;
+            height: 60px;
+            z-index: 100;
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            filter: drop-shadow(0 8px 20px rgba(0,0,0,0.5));
+            display: none;
+        }
+
+        .car-body {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ff4757, #ff3838, #ff6348);
+            border-radius: 15px 15px 8px 8px;
+            position: relative;
+            animation: carBounce 2s ease-in-out infinite;
+            box-shadow: inset 0 2px 10px rgba(255,255,255,0.3);
+        }
+
+        @keyframes carBounce {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-4px) scale(1.02); }
+        }
+
+        .car-body::before {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 30px;
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            border-radius: 8px;
+            top: 8px;
+            left: 15px;
+            box-shadow: inset 0 2px 5px rgba(255,255,255,0.3);
+        }
+
+        .car-body::after {
+            content: '🚗';
+            position: absolute;
+            font-size: 2rem;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+        }
+
+        .wheel {
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: radial-gradient(circle, #2d3436, #636e72);
+            border-radius: 50%;
+            bottom: -11px;
+            animation: wheelSpin 0.8s linear infinite;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .wheel::before {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #ddd;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .wheel.front { right: 15px; }
+        .wheel.back { left: 15px; }
+
+        @keyframes wheelSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .place {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 120px 60px;
+            margin: 50px 0;
+        }
+
+        .place:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .place-content {
+            flex: 1;
+            max-width: 600px;
+            margin: 0 60px;
+            opacity: 0;
+            transform: translateY(80px) scale(0.8);
+            transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            pointer-events: none;
+        }
+
+        .place-content.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .place-image {
+            width: 450px;
+            height: 350px;
+            border-radius: 25px;
+            object-fit: cover;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+            transition: all 0.4s ease;
+            border: 5px solid rgba(255,255,255,0.2);
+        }
+
+        .place-image:hover {
+            transform: scale(1.08) rotate(3deg);
+            box-shadow: 0 35px 70px rgba(0,0,0,0.5);
+        }
+
+        .place-title {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            text-shadow: 3px 3px 8px rgba(0,0,0,0.6);
+            background: linear-gradient(45deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleShimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes titleShimmer {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        .place-description {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.95);
+            line-height: 1.8;
+            background: rgba(0,0,0,0.3);
+            padding: 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .place-highlights {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .highlight-tag {
+            padding: 8px 16px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: white;
+            font-weight: bold;
+            animation: tagPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes tagPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .floating-element {
+            position: absolute;
+            opacity: 0.15;
+            animation: float 25s linear infinite;
+            font-size: 2.5rem;
+        }
+
+        @keyframes float {
+            0% { 
+                transform: translateY(100vh) rotate(0deg) scale(0.5); 
+                opacity: 0;
+            }
+            10% { opacity: 0.15; }
+            90% { opacity: 0.15; }
+            100% { 
+                transform: translateY(-100px) rotate(360deg) scale(1.2); 
+                opacity: 0;
+            }
+        }
+
+        .scroll-indicator {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
+            background: rgba(0,0,0,0.2);
+            padding: 15px 8px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .progress-bar {
+            width: 6px;
+            height: 250px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 100%;
+            background: linear-gradient(to bottom, #ff6b6b, #4ecdc4, #45b7d1);
+            border-radius: 3px;
+            transition: height 0.3s ease;
+            height: 0%;
+            box-shadow: 0 0 20px rgba(255,107,107,0.5);
+        }
+
+        .weather-widget {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 15px;
+            color: white;
+            backdrop-filter: blur(10px);
+            z-index: 50;
+            animation: widgetFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes widgetFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .fun-facts {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            padding: 15px;
+            border-radius: 15px;
+            color: white;
+            max-width: 300px;
+            z-index: 50;
+            transform: translateX(-120%);
+            transition: transform 0.5s ease;
+        }
+
+        .fun-facts.show {
+            transform: translateX(0);
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255,255,255,0.6);
+            border-radius: 50%;
+            animation: particleFloat 15s linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) translateX(0px);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10px) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.8rem; }
+            .hero-subtitle { font-size: 1.3rem; }
+            .place { 
+                padding: 60px 25px; 
+                flex-direction: column !important; 
+                min-height: 80vh;
+            }
+            .place-content { margin: 25px 0; max-width: 100%; }
+            .place-image { width: 320px; height: 240px; }
+            .place-title { font-size: 2.2rem; }
+            .place-description { font-size: 1rem; padding: 20px; }
+            .car { width: 80px; height: 40px; }
+            .scroll-indicator { right: 15px; }
+            .weather-widget, .fun-facts { 
+                position: relative; 
+                margin: 10px; 
+                transform: none !important; 
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"><div class="particle" style="left: 54.5342%; animation-delay: 12.0495s; animation-duration: 10.9027s;"></div><div class="particle" style="left: 96.195%; animation-delay: 0.871441s; animation-duration: 15.2054s;"></div><div class="particle" style="left: 68.3874%; animation-delay: 13.431s; animation-duration: 13.9123s;"></div><div class="particle" style="left: 76.4935%; animation-delay: 5.8824s; animation-duration: 10.3881s;"></div><div class="particle" style="left: 68.9967%; animation-delay: 12.7823s; animation-duration: 19.5516s;"></div><div class="particle" style="left: 22.5428%; animation-delay: 13.6057s; animation-duration: 13.4686s;"></div><div class="particle" style="left: 16.35%; animation-delay: 10.3752s; animation-duration: 15.0531s;"></div><div class="particle" style="left: 17.7637%; animation-delay: 7.31183s; animation-duration: 16.8731s;"></div><div class="particle" style="left: 53.0648%; animation-delay: 13.428s; animation-duration: 11.0513s;"></div><div class="particle" style="left: 59.9548%; animation-delay: 0.254678s; animation-duration: 13.9345s;"></div><div class="particle" style="left: 12.5945%; animation-delay: 8.78625s; animation-duration: 12.38s;"></div><div class="particle" style="left: 64.4215%; animation-delay: 1.53862s; animation-duration: 11.4372s;"></div><div class="particle" style="left: 47.5229%; animation-delay: 13.2666s; animation-duration: 10.3717s;"></div><div class="particle" style="left: 58.6806%; animation-delay: 4.36085s; animation-duration: 12.8624s;"></div><div class="particle" style="left: 53.5062%; animation-delay: 3.70011s; animation-duration: 16.6281s;"></div><div class="particle" style="left: 43.3427%; animation-delay: 2.37645s; animation-duration: 15.994s;"></div><div class="particle" style="left: 51.8421%; animation-delay: 13.6288s; animation-duration: 11.9746s;"></div><div class="particle" style="left: 10.1499%; animation-delay: 7.07104s; animation-duration: 11.9482s;"></div><div class="particle" style="left: 16.2941%; animation-delay: 14.8305s; animation-duration: 16.0604s;"></div><div class="particle" style="left: 52.3001%; animation-delay: 2.89011s; animation-duration: 12.2823s;"></div><div class="particle" style="left: 19.2929%; animation-delay: 2.35101s; animation-duration: 11.641s;"></div><div class="particle" style="left: 63.2591%; animation-delay: 13.0533s; animation-duration: 15.9009s;"></div><div class="particle" style="left: 54.6463%; animation-delay: 3.34254s; animation-duration: 13.7236s;"></div><div class="particle" style="left: 81.2333%; animation-delay: 5.66965s; animation-duration: 16.2557s;"></div><div class="particle" style="left: 94.8023%; animation-delay: 9.49165s; animation-duration: 13.6172s;"></div><div class="particle" style="left: 65.3255%; animation-delay: 14.771s; animation-duration: 18.6856s;"></div><div class="particle" style="left: 17.9083%; animation-delay: 0.160189s; animation-duration: 19.0814s;"></div><div class="particle" style="left: 64.7577%; animation-delay: 14.2149s; animation-duration: 11.503s;"></div><div class="particle" style="left: 90.4149%; animation-delay: 8.92876s; animation-duration: 16.9597s;"></div><div class="particle" style="left: 22.6336%; animation-delay: 5.79648s; animation-duration: 15.2071s;"></div><div class="particle" style="left: 44.5972%; animation-delay: 8.48009s; animation-duration: 11.8178s;"></div><div class="particle" style="left: 77.596%; animation-delay: 7.88757s; animation-duration: 11.6237s;"></div><div class="particle" style="left: 12.1321%; animation-delay: 11.2205s; animation-duration: 11.2902s;"></div><div class="particle" style="left: 2.60845%; animation-delay: 0.875083s; animation-duration: 15.5118s;"></div><div class="particle" style="left: 5.4504%; animation-delay: 12.6151s; animation-duration: 17.3938s;"></div><div class="particle" style="left: 56.5938%; animation-delay: 8.78363s; animation-duration: 19.611s;"></div><div class="particle" style="left: 90.5205%; animation-delay: 6.65247s; animation-duration: 10.4535s;"></div><div class="particle" style="left: 87.9113%; animation-delay: 11.4478s; animation-duration: 17.2972s;"></div><div class="particle" style="left: 78.4648%; animation-delay: 6.54202s; animation-duration: 12.6646s;"></div><div class="particle" style="left: 96.3304%; animation-delay: 4.71252s; animation-duration: 11.4606s;"></div><div class="particle" style="left: 66.7182%; animation-delay: 9.84153s; animation-duration: 11.7908s;"></div><div class="particle" style="left: 92.0435%; animation-delay: 14.7774s; animation-duration: 11.9067s;"></div><div class="particle" style="left: 45.3402%; animation-delay: 10.6352s; animation-duration: 18.5172s;"></div><div class="particle" style="left: 51.2196%; animation-delay: 3.60764s; animation-duration: 17.5807s;"></div><div class="particle" style="left: 67.0427%; animation-delay: 5.04898s; animation-duration: 18.7467s;"></div><div class="particle" style="left: 62.6154%; animation-delay: 1.33663s; animation-duration: 10.7815s;"></div><div class="particle" style="left: 67.633%; animation-delay: 1.41722s; animation-duration: 18.3813s;"></div><div class="particle" style="left: 61.8654%; animation-delay: 13.7867s; animation-duration: 15.528s;"></div><div class="particle" style="left: 49.7444%; animation-delay: 7.92616s; animation-duration: 16.531s;"></div><div class="particle" style="left: 59.1984%; animation-delay: 10.6118s; animation-duration: 10.6933s;"></div></div>
+
+    <div class="weather-widget">
+        <div style="font-weight: bold; margin-bottom: 5px;">🌤️ Barunei Today</div>
+        <div style="font-size: 0.9rem;">Perfect day to explore!</div>
+    </div>
+
+    <div class="hero-section">
+        <video class="hero-video" autoplay="" muted="" loop="" playsinline="">
+            <source src="hero.mp4" type="video/mp4">
+            <!-- Fallback for browsers that don't support video -->
+            <div style="background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4); width: 100%; height: 100%;"></div>
+        </video>
+        <div class="hero-overlay"></div>
+        
+        <h1 class="hero-title">Welcome to Barunei Pitha</h1>
+        <p class="hero-subtitle">One of the most ancient Temple Village of Odisha 🏛️</p>
+        <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9;">Where mountains are hidden by the clouds</p>
+        <button class="start-journey" onclick="startJourney()">🚗 Begin Your Journey</button>
+    </div>
+
+    <div class="journey-container">
+        
+        <div class="car" id="car" style="display: none;">
+            <div class="car-body">
+                <div class="wheel front"></div>
+                <div class="wheel back"></div>
+            </div>
+        </div>
+
+        <div class="place" data-side="right">
+            <div class="place-content">
+                <h2 class="place-title">🏛️ Maa Barunei Temple</h2>
+                <p class="place-description">
+                    Maa Barunei Temple is a revered shrine located atop the scenic Barunei Hills in Khordha, Odisha. Dedicated to the twin goddesses Barunei and Karunei, the temple is a center of faith and tradition. The sacred Swarga Ganga stream nearby adds to its spiritual charm. During festivals like Rajo Sankranti, the temple becomes a vibrant hub of devotion and celebration. Surrounded by nature and history, it offers a peaceful retreat for pilgrims and travelers alike.
+                </p>
+                <div class="place-highlights">
+                    <span class="highlight-tag"> Sacred Hill of Barunei</span>
+                    <span class="highlight-tag"> Echoes of Devotion</span>
+                    <span class="highlight-tag"> 100+ Years Old</span>
+                </div>
+            </div>
+            <img src="https://temple.yatradham.org/public/Product/temple/temple_f8LfGK0W_202409031438270.jpg" alt="Maa Barunei Temple" class="place-image">
+        </div>
+
+        <div class="place" data-side="left">
+            <div class="place-content">
+                <h2 class="place-title">🎭 Sitakunda, Barunei Hill</h2>
+                <p class="place-description">
+                   Sitakunda, nestled within the serene Barunei Hills of Odisha, is a sacred spring revered for its mythological connection to Sita from the Ramayana. Surrounded by dense forests and rocky terrain, it offers a peaceful retreat for nature lovers and pilgrims alike. The gentle flow of the spring and the tranquil ambiance make it an ideal spot for reflection and relaxation. Nearby, the Maa Barunei Temple adds spiritual depth to the landscape, drawing devotees year-round. Sitakunda remains a hidden gem that beautifully blends natural charm with cultural heritage.
+                </p>
+                <div class="place-highlights">
+                    <span class="highlight-tag">Sweetness of Tradition</span>
+                    <span class="highlight-tag">Heritage in Every Bite</span>
+                    <span class="highlight-tag">Authentic Taste of Odisha</span>
+                </div>
+            </div>
+            <img src="https://indiano.travel/wp-content/uploads/2024/08/Sitakunda-barunei.jpg" alt="Sitakunda, Barunei Hill" class="place-image">
+        </div>
+
+        <div class="place" data-side="right">
+            <div class="place-content">
+                <h2 class="place-title">☀️ Barunei Hill</h2>
+                <p class="place-description">
+                    Barunei Hill is a verdant haven near Khordha, Odisha, known for its spiritual significance and breathtaking landscapes. Home to the revered Maa Barunei Temple and the serene Sitakunda waterfall, it blends devotion with natural beauty. The hill is steeped in history, being a key site during the Paika Rebellion of 1817. Trekking trails and panoramic views make it a favorite for nature enthusiasts and history buffs alike. Barunei Hill is the soul of Barunei Pitha, where legend, faith, and nature meet.
+                </p>
+                <div class="place-highlights">
+                    <span class="highlight-tag">The Eternal Grace</span>
+                    <span class="highlight-tag">The soul of Odisha</span>
+                    <span class="highlight-tag">Peaceful Barunei</span>
+                </div>
+            </div>
+            <img src="https://inbhubaneswar.com/wp-content/uploads/2023/05/Barunei-Hills-768x511.jpg" alt="Konark Sun Temple" class="place-image">
+        </div>
+
+        <div class="place" data-side="left">
+            <div class="place-content">
+                <h2 class="place-title">🗿 Barunei Pitha</h2>
+                <p class="place-description">
+                    Barunei Pitha is a sacred and culturally rich destination nestled in the heart of Barunei Hill, Odisha. It is renowned for the divine presence of Maa Barunei and the tranquil Swarga Ganga stream. The site draws devotees year-round, especially during vibrant festivals like Rajo Sankranti. Visitors are offered the traditional pitha prasad, a sweet rice delicacy that symbolizes purity and devotion. With its blend of spirituality, history, and natural charm, Barunei Pitha is a must-visit for seekers and explorers alike.
+                </p>
+                <div class="place-highlights">
+                    <span class="highlight-tag">Sweetness of Barunei</span>
+                    <span class="highlight-tag">From Barunei Hills with Love</span>
+                    <span class="highlight-tag">Taste with Blessings</span>
+                </div>
+            </div>
+            <img src="https://orissaguide.com/wp-content/uploads/2024/01/Barunei-Hill-Station-10-1024x576.jpg" alt="Barunei Pitha" class="place-image">
+        </div>
+
+
+        <div class="place" data-side="left">
+            <div class="place-content">
+                <h2 class="place-title">☮️ Pandaba Cave</h2>
+                <p class="place-description">
+                    Pandaba Gumpha is a mysterious cave nestled in the Barunei Hills, believed to be linked to the legendary Pandavas from the Mahabharata. Surrounded by dense forest and rocky terrain, it offers a quiet retreat for explorers and spiritual seekers. The cave adds a mythological depth to Barunei Pitha, blending folklore with natural wonder. Its secluded charm makes it a favorite spot for trekking and storytelling. Pandaba Gumpha is a hidden treasure that enriches the cultural tapestry of the region.
+                </p>
+                <div class="place-highlights">
+                    <span class="highlight-tag">Mystic Pandav Cave</span>
+                    <span class="highlight-tag">Heritage Beyond Centuries</span>
+                    <span class="highlight-tag">Legends Live in Stone</span>
+                </div>
+            </div>
+            <img src="https://www.orissapost.com/wp-content/uploads/2019/06/4-4.jpg" alt="Pandaba Cave" class="place-image">
+        </div>
+
+        <div class="place" data-side="right">
+            <div class="place-content">
+                <h2 class="place-title">🐅 Barunei Pitha, Barunei Sahi</h2>
+                <p class="place-description">
+                    Barunei Temple in Barunei Sahi is a cherished local shrine that reflects the deep-rooted devotion of the community. Dedicated to Maa Barunei, it serves as a spiritual center for daily worship and traditional rituals. The temple’s peaceful surroundings and simple architecture offer a calming experience to visitors. It plays a vital role during local festivals, bringing people together in celebration and prayer. This temple adds a personal, village-level charm to the sacred landscape of Barunei Pitha.
+                </p>
+                <div class="place-highlights">
+                    <span class="highlight-tag">Culture Lives Here</span>
+                    <span class="highlight-tag">Spirit of Community</span>
+                    <span class="highlight-tag">Heritage Streets of Barunei</span>
+                </div>
+            </div>
+            <img src="https://i.ytimg.com/vi/OY2x8DxEwXs/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGDYgZShgMA8=&rs=AOn4CLDFaXK0lJNgibvVJrawwb-m6_tmNQ" alt="Barunei Pitha, Barunei Sahi" class="place-image">
+        </div>
+
+        <div class="place" data-side="left">
+            <div class="place-content">
+                <h2 class="place-title">🏢 Barunei Pitha & Maa Barunei Pitha</h2>
+                <p class="place-description">
+                   Barunei Pitha & Maa Barunei Pitha are the spiritual heart of Barunei Hill, where devotion meets natural beauty. The twin goddesses Barunei and Karunei are worshipped here, drawing pilgrims from across Odisha. The sacred Swarga Ganga stream and the divine pitha prasad make every visit a soulful experience. During festivals like Rajo Sankranti, the site transforms into a vibrant celebration of faith and tradition. Together, they embody the cultural essence and sacred spirit of Barunei Pitha.
+                </p>
+                <div class="place-highlights">
+                    <span class="highlight-tag">Blessings Wrapped in Taste</span>
+                    <span class="highlight-tag">Prasad of Maa Barunei</span>
+                    <span class="highlight-tag">Sweetness with Spirituality</span>
+                </div>
+            </div>
+            <img src="https://odishatour.in/wp-content/uploads/2022/01/Maa-Barunei-temple-khordha-3.jpg" alt="Modern Bhubaneswar" class="place-image">
+        </div>
+
+        <div class="place" data-side="right">
+            <div class="place-content">
+                <h2 class="place-title">🍛 Cultural & Historical Richness</h2>
+                <p class="place-description">
+                    Barunei Pitha & Maa Barunei Pitha are steeped in cultural and historical significance, making them more than just sacred sites. The area played a key role in the Paika Rebellion of 1817, an early resistance against British rule. Local legends, ancient rituals, and traditional festivals reflect Odisha’s vibrant heritage. The twin goddesses symbolize strength and unity, deeply woven into the region’s identity. Visiting Barunei Pitha is like stepping into a living tapestry of history, devotion, and folklore.
+                </p>
+                <div class="place-highlights">
+                    <span class="highlight-tag">Colors of Traditions</span>
+                    <span class="highlight-tag">Whispers of the Past</span>
+                    <span class="highlight-tag">A Journey Through Ages</span>
+                </div>
+            </div>
+            <img src="https://odishatour.in/wp-content/uploads/2021/10/budharaja-temple-sambalur-2-800x450.jpg?v=1659551009" alt="Odia Cuisine" class="place-image">
+        </div>
+    </div>
+
+    <div class="scroll-indicator">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+    <div class="fun-facts" id="funFacts">
+        <div style="font-weight: bold; margin-bottom: 8px;">🤔 Did You Know?</div>
+        <div id="factText" style="font-size: 0.9rem;">Bhubaneswar has over 500 temples! 🏛️</div>
+    </div>
+
+    <div class="floating-elements">
+        <div class="floating-element" style="left: 10%; animation-delay: 0s;">🏛️</div>
+        <div class="floating-element" style="left: 20%; animation-delay: 5s;">🌺</div>
+        <div class="floating-element" style="left: 70%; animation-delay: 10s;">🕉️</div>
+        <div class="floating-element" style="left: 80%; animation-delay: 15s;">🎭</div>
+        <div class="floating-element" style="left: 30%; animation-delay: 8s;">🦚</div>
+        <div class="floating-element" style="left: 60%; animation-delay: 12s;">🌸</div>
+        <div class="floating-element" style="left: 45%; animation-delay: 18s;">🐅</div>
+        <div class="floating-element" style="left: 85%; animation-delay: 3s;">☀️</div>
+        <div class="floating-element" style="left: 15%; animation-delay: 22s;">🍛</div>
+        <div class="floating-element" style="left: 75%; animation-delay: 7s;">💕</div>
+    </div>
+
+    <script>
+        const car = document.getElementById('car');
+        const progressFill = document.getElementById('progressFill');
+        const places = document.querySelectorAll('.place');
+        const journeyContainer = document.querySelector('.journey-container');
+        const funFacts = document.getElementById('funFacts');
+        const factText = document.getElementById('factText');
+        
+        let currentDirection = 1;
+        let lastScrollY = 0;
+
+        // Fun facts about Bhubaneswar
+        const facts = [
+            "Bhubaneswar has over 500 temples! 🏛️",
+            "It's called the 'Temple City of India' 🕉️",
+            "The city is over 3000 years old! ⏳",
+            "Lingaraj Temple is 180 feet tall! 📏",
+            "Bhubaneswar means 'Lord of the Universe' 🌟",
+            "It's the capital of Odisha state 🏛️",
+            "Home to famous Odissi dance form 💃",
+            "Rasgulla was invented in Odisha! 🍮",
+            "The city has ancient cave temples 🗿",
+            "Modern planned city with IT hubs 💻"
+        ];
+
+        let currentFactIndex = 0;
+
+        // Create particles
+        function createParticles() {
+            const particleContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particleContainer.appendChild(particle);
+            }
+        }
+
+        function startJourney() {
+            window.scrollTo({
+                top: window.innerHeight,
+                behavior: 'smooth'
+            });
+        }
+
+        function updateCarPosition() {
+            const scrollY = window.scrollY;
+            const windowHeight = window.innerHeight;
+            const heroHeight = windowHeight;
+            
+            // Only show car after hero section
+            if (scrollY <= heroHeight * 0.8) {
+                car.style.display = 'none';
+                return;
+            }
+            
+            car.style.display = 'block';
+            
+            const journeyScrollY = scrollY - heroHeight;
+            const journeyHeight = journeyContainer.offsetHeight - windowHeight;
+            const progress = Math.min(Math.max(journeyScrollY / journeyHeight, 0), 1);
+            
+            // Update progress bar
+            progressFill.style.height = `${progress * 100}%`;
+            
+            // Calculate car position with enhanced curves
+            const windowWidth = window.innerWidth;
+            const centerX = windowWidth / 2;
+            const amplitude = Math.min(windowWidth * 0.4, 400);
+            
+            // Enhanced curve system for more natural movement
+            const totalCurves = 6;
+            const curveProgress = progress * totalCurves;
+            const currentCurve = Math.floor(curveProgress);
+            const curvePosition = curveProgress - currentCurve;
+            
+            // Create different curve types for variety
+            let xOffset;
+            if (currentCurve % 3 === 0) {
+                xOffset = Math.sin(curvePosition * Math.PI) * amplitude;
+            } else if (currentCurve % 3 === 1) {
+                xOffset = Math.cos(curvePosition * Math.PI) * amplitude * 0.8;
+            } else {
+                xOffset = Math.sin(curvePosition * Math.PI * 2) * amplitude * 0.6;
+            }
+            
+            const carX = centerX + xOffset - 60;
+            const carY = heroHeight + (journeyScrollY * 0.9);
+            
+            // Enhanced car rotation and direction
+            const derivative = Math.cos(curvePosition * Math.PI) * totalCurves;
+            const rotationAmount = Math.atan(derivative / 10) * (180 / Math.PI);
+            
+            let scaleX = 1;
+            if (Math.abs(derivative) > 0.5) {
+                scaleX = derivative > 0 ? 1 : -1;
+            }
+            
+            // Smooth car movement with enhanced effects
+            car.style.transform = `translate(${carX}px, ${carY}px) scaleX(${scaleX}) rotate(${rotationAmount * scaleX}deg)`;
+            
+            // Show/hide places with improved timing
+            places.forEach((place, index) => {
+                const placeTop = place.offsetTop;
+                const placeHeight = place.offsetHeight;
+                const placeCenter = placeTop + placeHeight / 2;
+                const carCenter = carY + 30;
+                
+                const content = place.querySelector('.place-content');
+                const distanceFromCar = Math.abs(carCenter - placeCenter);
+                const triggerDistance = windowHeight * 0.5;
+                
+                if (distanceFromCar < triggerDistance) {
+                    content.classList.add('visible');
+                    
+                    // Show fun facts when reaching certain places
+                    if (index % 3 === 0 && !funFacts.classList.contains('show')) {
+                        showFunFact();
+                    }
+                } else {
+                    content.classList.remove('visible');
+                }
+            });
+        }
+
+        function showFunFact() {
+            factText.textContent = facts[currentFactIndex];
+            funFacts.classList.add('show');
+            
+            setTimeout(() => {
+                funFacts.classList.remove('show');
+                currentFactIndex = (currentFactIndex + 1) % facts.length;
+            }, 4000);
+        }
+
+        // Optimized scroll handling
+        let ticking = false;
+        
+        function requestTick() {
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    updateCarPosition();
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }
+
+        window.addEventListener('scroll', requestTick, { passive: true });
+
+        // Enhanced hover effects
+        places.forEach((place, index) => {
+            const image = place.querySelector('.place-image');
+            const content = place.querySelector('.place-content');
+            const title = place.querySelector('.place-title');
+            
+            place.addEventListener('mouseenter', () => {
+                image.style.transform = 'scale(1.08) rotate(3deg)';
+                content.style.transform = 'translateY(-8px) scale(1.02)';
+                title.style.textShadow = '0 0 30px rgba(255,255,255,0.8), 3px 3px 8px rgba(0,0,0,0.6)';
+            });
+            
+            place.addEventListener('mouseleave', () => {
+                image.style.transform = 'scale(1) rotate(0deg)';
+                content.style.transform = 'translateY(0) scale(1)';
+                title.style.textShadow = '3px 3px 8px rgba(0,0,0,0.6)';
+            });
+        });
+
+        // Enhanced car speed effects
+        let scrollTimeout;
+        let isScrolling = false;
+        
+        window.addEventListener('scroll', () => {
+            const carBody = car.querySelector('.car-body');
+            const wheels = car.querySelectorAll('.wheel');
+            
+            if (!isScrolling) {
+                isScrolling = true;
+                carBody.style.animation = 'carBounce 0.4s ease-in-out infinite';
+                wheels.forEach(wheel => {
+                    wheel.style.animation = 'wheelSpin 0.2s linear infinite';
+                });
+            }
+            
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(() => {
+                isScrolling = false;
+                carBody.style.animation = 'carBounce 2s ease-in-out infinite';
+                wheels.forEach(wheel => {
+                    wheel.style.animation = 'wheelSpin 0.8s linear infinite';
+                });
+            }, 150);
+        }, { passive: true });
+
+        // Initialize everything
+        window.addEventListener('load', () => {
+            createParticles();
+            updateCarPosition();
+            
+            // Show first fun fact after a delay
+            setTimeout(() => {
+                showFunFact();
+            }, 3000);
+        });
+
+        // Add scroll-to-top functionality
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Home') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+
+        // Add touch support for mobile
+        let touchStartY = 0;
+        let touchEndY = 0;
+
+        window.addEventListener('touchstart', (e) => {
+            touchStartY = e.changedTouches[0].screenY;
+        }, { passive: true });
+
+        window.addEventListener('touchend', (e) => {
+            touchEndY = e.changedTouches[0].screenY;
+            handleSwipe();
+        }, { passive: true });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartY - touchEndY;
+            
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    // Swipe up - continue scrolling down
+                    window.scrollBy({ top: window.innerHeight * 0.3, behavior: 'smooth' });
+                } else {
+                    // Swipe down - scroll up
+                    window.scrollBy({ top: -window.innerHeight * 0.3, behavior: 'smooth' });
+                }
+            }
+        }
+
+        // Add intersection observer for better performance
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '50px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.transform = 'translateY(0) scale(1)';
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all place content for smoother animations
+        document.querySelectorAll('.place-content').forEach(content => {
+            observer.observe(content);
+        });
+    </script>
+
+</body></html>
